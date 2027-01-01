@@ -1,46 +1,23 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { StoreProvider } from "@/lib/store";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { PwaRegister } from "@/components/PwaRegister";
 
 export const metadata: Metadata = {
-  title: "Supershop",
-  description: "Manage your groceries with style",
-  manifest: "/manifest.json",
-  icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
-  },
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "default",
-    title: "Supershop",
-  },
+  title: "Supershop — družinski nakupovalni seznam",
+  description: "Nakupovalni seznam po trgovinah, zgodovina nakupov, predlogi agenta prek MCP in delo brez povezave.",
+  applicationName: "Supershop",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, statusBarStyle: "default", title: "Supershop" },
+  icons: { icon: "/icon.svg", apple: "/icon.svg" },
 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#247a45" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <StoreProvider>
-          {children}
-        </StoreProvider>
+    <html lang="sl">
+      <body>
+        <PwaRegister />
+        {children}
       </body>
     </html>
   );
